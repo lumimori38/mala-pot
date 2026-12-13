@@ -118,7 +118,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .tot{font-size:20px;margin:0}
 .ings{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;width:100%;max-width:340px;margin:10px 0 18px}
 .ings div{display:flex;flex-direction:column;align-items:center;font-size:13px}
-.ings img{height:38px;object-fit:contain}
+.ings .ic{display:block}
 .ings b{font-family:var(--dp),sans-serif;font-weight:var(--dw);font-weight:400;font-size:16px}
 .ings .z{opacity:.35}
 .bts{width:100%;max-width:360px;display:grid;gap:8px}
@@ -470,7 +470,9 @@ function renderResult(){
   if(loaded<NIMG)return;
   const g=grade(cnt);$('rT').textContent=g[1];$('rD').textContent=g[2];$('rN').textContent=`재료 ${cnt}개를 담았어요`;
   const c=counts();
-  $('rI').innerHTML=TYPES.map(t=>`<div class="${c[t.id]?'':'z'}"><img src="${IMG[t.id+'-n']}" alt=""><b>${c[t.id]}</b>${t.ko}</div>`).join('');
+  $('rI').innerHTML=TYPES.map(t=>`<div class="${c[t.id]?'':'z'}"><canvas class="ic" data-id="${t.id}"></canvas><b>${c[t.id]}</b>${t.ko}</div>`).join('');
+  $('rI').querySelectorAll('canvas').forEach(cv2=>{const id=cv2.dataset.id,m=META[id].n,B=44,D=2;cv2.width=cv2.height=B*D;cv2.style.width=cv2.style.height=B+'px';
+    const g=cv2.getContext('2d');g.scale(D,D);g.translate(B/2,B/2);const fit=Math.min(B*.74/Math.sqrt(m[4]*m[5]),B*.96/m[5],B*.96/m[4]);sprite(g,id,'n',m[5]*fit)});
   document.fonts.load("112px 'Do Hyeon'").then(prepCard,prepCard);
   const rc=$('rpot'),w=rc.clientWidth||280,D=2;rc.width=w*D;rc.height=w*445/600*D;rc.style.height=w*445/600+'px';
   const c2=rc.getContext('2d');c2.scale(D,D);drawPot(c2,w/2,w*445/1200,w,inPot,w*.17);
@@ -486,7 +488,7 @@ function card(){
   c.font='46px "Noto Sans KR"';c.fillText(g[2],540,355);
   drawPot(c,540,700,760,inPot,760*.17);
   c.font=`${DPW()} ${curF[0]==='Dongle'?Math.round(60*1.5):60}px ${DPF()}`;c.fillText(`재료 ${cnt}개`,540,1060);
-  const cc=counts();TYPES.forEach((t,i)=>{const x=165+i*150;c.globalAlpha=cc[t.id]?1:.35;c.save();c.translate(x,1150);sprite(c,t.id,'n',72*t.h);c.restore();c.font=`${DPW()} ${curF[0]==='Dongle'?Math.round(40*1.5):40}px ${DPF()}`;c.fillText(cc[t.id],x,1236);c.globalAlpha=1});
+  const cc=counts();TYPES.forEach((t,i)=>{const x=165+i*150;c.globalAlpha=cc[t.id]?1:.35;{const m=META[t.id].n,B=96,fit=Math.min(B*.74/Math.sqrt(m[4]*m[5]),B*.96/m[5],B*.96/m[4]);c.save();c.translate(x,1150);sprite(c,t.id,'n',m[5]*fit);c.restore()}c.font=`${DPW()} ${curF[0]==='Dongle'?Math.round(40*1.5):40}px ${DPF()}`;c.fillText(cc[t.id],x,1236);c.globalAlpha=1});
   c.globalAlpha=.65;c.fillStyle=sub;c.font='26px "Noto Sans KR"';c.fillText('도망가지 마라탕 × 루미 오락실 · @lumimori38',540,1310);c.globalAlpha=1;
   return C;
 }
