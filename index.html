@@ -5,21 +5,21 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>도망가지 마라탕 - 재료들을 잡아 입수시켜라! | 루미 오락실</title>
 <meta name="description" content="냄비에 들어가기 싫은 재료들을 잡아 마라탕을 완성하는 게임">
-<meta name="author" content="lumimori38">
+<meta name="author" content="lumiarcade">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="루미 오락실">
 <meta property="og:title" content="도망가지 마라탕 - 재료들을 잡아 입수시켜라! | 루미 오락실">
 <meta property="og:description" content="냄비에 들어가기 싫은 재료들을 잡아 마라탕을 완성하는 게임">
-<meta property="og:url" content="https://lumimori38.github.io/mala-pot/">
-<meta property="og:image" content="https://lumimori38.github.io/mala-pot/og-image.png">
+<meta property="og:url" content="https://lumiarcade.app/mala-pot/">
+<meta property="og:image" content="https://lumiarcade.app/mala-pot/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@lumimori38">
-<meta name="twitter:creator" content="@lumimori38">
+<meta name="twitter:site" content="@lumiarcade">
+<meta name="twitter:creator" content="@lumiarcade">
 <meta name="twitter:title" content="도망가지 마라탕 - 재료들을 잡아 입수시켜라! | 루미 오락실">
 <meta name="twitter:description" content="냄비에 들어가기 싫은 재료들을 잡아 마라탕을 완성하는 게임">
-<meta name="twitter:image" content="https://lumimori38.github.io/mala-pot/og-image.png">
+<meta name="twitter:image" content="https://lumiarcade.app/mala-pot/og-image.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -77,7 +77,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 <button class="btn go" id="goBtn">시작하기</button>
 <button class="how" id="howBtn">게임 방법</button>
 </div>
-<div class="ft">쓸데없이 진심인 B급 콘텐츠<br><a href="https://lumimori38.github.io/">©루미 오락실</a> · lumimori38</div>
+<div class="ft">쓸데없이 진심인 B급 콘텐츠<br><a href="https://lumiarcade.app/">©루미 오락실</a> · lumiarcade</div>
 </section>
 
 <style>
@@ -135,7 +135,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 <button class="btn" id="saveBtn">결과 이미지 저장하기</button>
 <div class="two"><button class="btn2" id="againBtn">다시 하기</button><button class="btn2" id="shareBtn">공유하기</button></div>
 </div>
-<div class="ft">쓸데없이 진심인 B급 콘텐츠<br>도망가지 마라탕 × <a href="https://lumimori38.github.io/">©루미 오락실</a> · lumimori38</div>
+<div class="ft">쓸데없이 진심인 B급 콘텐츠<br>도망가지 마라탕 × <a href="https://lumiarcade.app/">©루미 오락실</a> · lumiarcade</div>
 </section>
 
 <style>
@@ -175,7 +175,7 @@ const TYPES=[
 ];
 const GRADES=[[22,'마라탕 큰손','냄비가 터지기 직전이에요!'],[16,'마라탕 고수','재료 선택이 아주 훌륭해요!'],[10,'마라탕 일반인','제법 그럴싸한 한 그릇이에요!'],[5,'소식좌','조금만 담고 배부르신가요?'],[0,'마라탕 입문자','재료들이 당신을 거부했어요.']];
 const SOUP={cx:.497,cy:.445,rx:.36,ry:.355};
-const URL_='https://lumimori38.github.io/mala-pot/';
+const URL_='https://lumiarcade.app/mala-pot/';
 const $=id=>document.getElementById(id);
 const pics={};let loaded=0;const ph=$('ph');
 const NIMG=Object.keys(IMG).length;
@@ -489,7 +489,7 @@ function card(){
   drawPot(c,540,700,760,inPot,760*.17);
   c.font=`${DPW()} ${curF[0]==='Dongle'?Math.round(60*1.5):60}px ${DPF()}`;c.fillText(`재료 ${cnt}개`,540,1060);
   const cc=counts();TYPES.forEach((t,i)=>{const x=165+i*150;c.globalAlpha=cc[t.id]?1:.35;{const m=META[t.id].n,B=96,fit=Math.min(B*.74/Math.sqrt(m[4]*m[5]),B*.96/m[5],B*.96/m[4]);c.save();c.translate(x,1150);sprite(c,t.id,'n',m[5]*fit);c.restore()}c.font=`${DPW()} ${curF[0]==='Dongle'?Math.round(40*1.5):40}px ${DPF()}`;c.fillText(cc[t.id],x,1236);c.globalAlpha=1});
-  c.globalAlpha=.65;c.fillStyle=sub;c.font='26px "Noto Sans KR"';c.fillText('도망가지 마라탕 × 루미 오락실 · @lumimori38',540,1310);c.globalAlpha=1;
+  c.globalAlpha=.65;c.fillStyle=sub;c.font='26px "Noto Sans KR"';c.fillText('도망가지 마라탕 × ©루미 오락실',540,1310);c.globalAlpha=1;
   return C;
 }
 window.addEventListener('resize',()=>{renderResult()});
